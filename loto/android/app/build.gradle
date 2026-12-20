@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'ro.loto649'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'ro.loto649'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    // Pagina aplicației este aceeași cu cea din loto/app/index.html
+    sourceSets { main { assets.srcDirs = ['../../app'] } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
