@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loto 6/49</title>
+<meta name="claude:search" content="Aplicație de telefon pentru Loto 6/49: generează variante aleatoare care evită combinațiile populare, verifică o combinație aleasă pe un bilet 7×7, arată șansele exacte pe categorii și simulează ani de jucat. Bile roșii și galbene pe fond alb, ca un bilet de loterie. Generator de numere loto, calculator de probabilități, simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b0d);--ink:light-dark(#141011,#f6eeee);--soft:light-dark(#6b5d60,#b9a8ab);--red:#c8102e;--yel:#ffd23f;--pan:light-dark(#fbf1f1,#26151a);--line:light-dark(#ecd9db,#3a2328)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1000px;margin:0 auto}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+p{margin:.4em 0;max-width:68ch}
+.top{background:var(--red);color:#fff}
+.top p{color:#ffe3e7}
+nav{display:flex;gap:8px;overflow-x:auto;margin-top:18px}
+nav a{flex:none;color:#fff;text-decoration:none;border:2px solid #ffffff80;border-radius:99px;padding:8px 16px;font-weight:600}
+nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.balls{display:flex;flex-wrap:wrap;gap:clamp(8px,2vw,16px);margin:22px 0 8px}
+.ball{width:clamp(48px,13vw,86px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:800 clamp(20px,5vw,34px) Archivo,sans-serif;color:#141011;
+ background:radial-gradient(circle at 32% 28%,#fff 0 14%,var(--yel) 46%,#e0a500 100%);box-shadow:0 6px 0 #00000030}
+.ball.s{width:38px;font-size:16px;box-shadow:0 3px 0 #00000025}
+.vlist{display:grid;gap:10px;margin-top:10px}
+.vrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vrow b{width:86px;font-weight:600;color:#ffe3e7}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:12px;border:0;cursor:pointer}
+.big{background:var(--yel);color:#141011;font-size:18px;padding:0 28px}
+.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}
+input[type=number]{font:16px Inter,sans-serif;width:110px;min-height:44px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.top input{border-color:#ffffff80}
+.chk{flex-direction:row;align-items:center;gap:8px;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--yel)}
+.note{font-size:13px;color:var(--soft)}
+.top .note{color:#ffd0d7}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px;margin-top:14px;padding:12px;border:2px solid var(--red);border-radius:14px}
+.grid button{padding:0;min-height:44px;border-radius:8px;background:var(--pan);color:var(--ink);font-size:15px}
+.grid button.on{background:var(--red);color:#fff}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:start}
+.verdict{background:var(--pan);border-radius:14px;padding:16px 18px}
+.verdict ul{margin:6px 0 0;padding-left:20px}
+.score{font:800 40px Archivo,sans-serif;color:var(--red)}
+.alt{background:var(--pan)}
+.bars{display:grid;gap:12px;margin-top:16px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center}
+.bar i{display:block;height:22px;background:var(--red);border-radius:4px;min-width:3px}
+.bar span{font-weight:600;white-space:nowrap}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px;margin-top:18px}
+.kpi div{border-top:3px solid var(--ink);padding-top:8px}
+.kpi strong{display:block;font:800 clamp(26px,5vw,38px) Archivo,sans-serif;line-height:1.1}
+.kpi .neg{color:var(--red)}
+.steps{margin:10px 0 0;padding-left:22px}.steps li{margin:6px 0}
+@media(prefers-reduced-motion:no-preference){.ball{animation:pop .35s ease-out both}@keyframes pop{from{transform:scale(.6);opacity:0}}}
+</style>
+</head>
+<body>
+
+<header class="band top" id="gen">
+ <div class="in">
+  <h1>Loto 6/49</h1>
+  <p>Variante aleatoare care evită combinațiile jucate de mulți. Nu cresc șansa de câștig (1 la 13.983.816), dar dacă nimerești, împarți premiul cu mai puțini.</p>
+  <nav><a href="#gen">Generează</a><a href="#verif">Verifică</a><a href="#sanse">Șanse</a><a href="#sim">Simulare</a><a href="#ajutor">Instalare</a></nav>
+  <div class="balls" id="main"></div>
+  <div class="vlist" id="extra"></div>
+  <div class="row">
+   <button class="big" id="btnGen">Generează</button>
+   <label>Variante<input type="number" id="nVar" min="1" max="20" value="1"></label>
+   <label class="chk"><input type="checkbox" id="filtru" checked>Evită combinațiile populare</label>
+   <button class="ghost" id="btnCopy">Copiază</button>
+  </div>
+  <p class="note" id="copyMsg"></p>
+ </div>
+</header>
+
+<section class="band" id="verif">
+ <div class="in two">
+  <div>
+   <h2>Verifică numerele tale</h2>
+   <p>Atinge 6 numere pe bilet. Vezi cât de „populară” este combinația.</p>
+   <div class="grid" id="bilet"></div>
+   <div class="row"><button class="ghost" id="btnClear">Golește biletul</button></div>
+  </div>
+  <div class="verdict" id="verdict"></div>
+ </div>
+</section>
+
+<section class="band alt" id="sanse">
+ <div class="in">
+  <h2>Ai o șansă din 54 să iei vreun premiu</h2>
+  <p>Probabilitățile exacte pentru o singură variantă. Lungimea barei arată cât de rar este fiecare câștig (scară logaritmică).</p>
+  <div class="bars" id="bars"></div>
+  <div class="row">
+   <label>Preț pe variantă (lei)<input type="number" id="pret" min="0" step="0.5" value="7.5"></label>
+  </div>
+  <p id="ev"></p>
+  <p class="note">Premiile folosite sunt estimări: cat. I 5.000.000, cat. II 10.000, cat. III 150, cat. IV 30 lei. Prețul e și el estimat; pune-l pe cel real.</p>
+ </div>
+</section>
+
+<section class="band" id="sim">
+ <div class="in">
+  <h2>Ce se întâmplă dacă joci ani la rând</h2>
+  <p>Aceleași variante la fiecare extragere, de două ori pe săptămână (joi și duminică).</p>
+  <div class="row">
+   <label>Ani<input type="number" id="ani" min="1" max="100" value="10"></label>
+   <label>Variante pe extragere<input type="number" id="simVar" min="1" max="20" value="2"></label>
+   <button class="big" id="btnSim">Simulează</button>
+  </div>
+  <div class="kpi" id="kpi"></div>
+  <div class="bars" id="simBars"></div>
+  <p class="note" id="simNote"></p>
+ </div>
+</section>
+
+<section class="band alt" id="ajutor">
+ <div class="in two">
+  <div>
+   <h2>Pune-o pe ecranul telefonului</h2>
+   <ol class="steps">
+    <li>Deschide linkul acestei pagini în Chrome pe Android.</li>
+    <li>Apasă meniul ⋮ din dreapta sus.</li>
+    <li>Alege „Adaugă pe ecranul de pornire”.</li>
+    <li>Aplicația apare ca pictogramă, lângă celelalte.</li>
+   </ol>
+  </div>
+  <div>
+   <h2>Ce face și ce nu face</h2>
+   <p>Fiecare combinație are aceeași șansă; nicio aplicație nu poate prezice extragerea. Filtrul evită doar tiparele alese de mulți: date de naștere (toate ≤ 31), numere consecutive, progresii, linii sau coloane ale biletului, numere „norocoase”.</p>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const N=49,K=6,TOTAL=13983816,PE_AN=104;
+const PREMII={6:5e6,5:1e4,4:150,3:30};
+const NOROC=new Set([3,7,9,11,13,17,21]);
+const CAT={6:'Cat. I',5:'Cat. II',4:'Cat. III',3:'Cat. IV'};
+const $=i=>document.getElementById(i);
+const nf=(x,d=0)=>x.toLocaleString('ro-RO',{minimumFractionDigits:d,maximumFractionDigits:d});
+const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
+const prob=k=>C(K,k)*C(N-K,K-k)/TOTAL;
+
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const pick=r=>{const a=[...Array(N)].map((_,i)=>i+1);for(let i=0;i<K;i++){const j=i+r(N-i);[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,K).sort((x,y)=>x-y)};
+
+function scor(c){
+ const s=[...c].sort((a,b)=>a-b),m=[];let p=0;
+ if(s.every(n=>n<=31)){p+=3;m.push('toate numerele ≤ 31 (arată ca date de naștere)')}
+ else if(s.filter(n=>n<=12).length>=4){p+=1;m.push('multe numere ≤ 12 (luni din an)')}
+ let L=1,c2=1;for(let i=1;i<s.length;i++){c2=s[i]===s[i-1]+1?c2+1:1;L=Math.max(L,c2)}
+ if(L>=3){p+=L-2;m.push(L+' numere consecutive')}
+ if(new Set(s.slice(1).map((x,i)=>x-s[i])).size===1){p+=5;m.push('progresie aritmetică')}
+ const mx=a=>Math.max(...a.map(x=>a.filter(y=>y===x).length));
+ if(mx(s.map(n=>(n-1)/7|0))>=4){p+=2;m.push('4+ numere pe aceeași linie a biletului')}
+ if(mx(s.map(n=>(n-1)%7))>=4){p+=2;m.push('4+ numere pe aceeași coloană a biletului')}
+ if(mx(s.map(n=>n%10))>=4){p+=1;m.push('4+ numere cu aceeași ultimă cifră')}
+ const nr=s.filter(n=>NOROC.has(n)).length;if(nr>=3){p+=1;m.push(nr+' numere „norocoase” (3, 7, 13…)')}
+ return[p,m];
+}
+function genereaza(n,f){const r=[];while(r.length<n){const c=pick(rnd);if(f&&scor(c)[0]>0)continue;if(!r.some(x=>x.join()===c.join()))r.push(c)}return r}
+
+const lim=(v,a,b,d)=>{v=Math.round(+v);return isFinite(v)?Math.min(b,Math.max(a,v)):d};
+let st={gen:[],sel:[],sim:null};
+
+const ball=(n,s)=>`<span class="ball${s?' s':''}">${n}</span>`;
+function drawGen(){
+ const g=st.gen;
+ $('main').innerHTML=(g[0]||[]).map(n=>ball(n)).join('');
+ $('extra').innerHTML=g.slice(1).map((c,i)=>`<div class="vrow"><b>Varianta ${i+2}</b>${c.map(n=>ball(n,1)).join('')}</div>`).join('');
+}
+function drawBilet(){
+ $('bilet').innerHTML=[...Array(N)].map((_,i)=>{const n=i+1,on=st.sel.includes(n);return`<button data-n="${n}" class="${on?'on':''}" aria-pressed="${on}">${n}</button>`}).join('');
+ const v=$('verdict'),s=st.sel;
+ if(s.length<K){v.innerHTML=`<div class="score">${s.length}/6</div><p>Mai alege ${K-s.length} ${K-s.length===1?'număr':'numere'}.</p>`;return}
+ const[p,m]=scor(s);
+ v.innerHTML=`<div class="score">${p===0?'Fără tipare':'Scor '+p}</div>`+
+  (p===0?'<p>Puțini oameni ar alege combinația asta.</p>':'<p>Combinație aleasă probabil de mulți:</p><ul>'+m.map(x=>`<li>${x}</li>`).join('')+'</ul>')+
+  '<p class="note">Indiferent de scor, șansa de câștig este aceeași.</p>';
+}
+function drawSanse(){
+ const mx=Math.log10(TOTAL);
+ $('bars').innerHTML=[6,5,4,3].map(k=>{const o=1/prob(k);return`<div class="bar"><span>${k} numere</span><i style="width:${Math.max(2,Math.log10(o)/mx*100)}%"></i><span>1 la ${nf(o,o<100?1:0)}</span></div>`}).join('');
+ const pret=Math.max(0,+$('pret').value||0),ev=[3,4,5,6].reduce((a,k)=>a+prob(k)*PREMII[k],0);
+ $('ev').innerHTML=`Cu premiile estimate, o variantă îți aduce în medie <strong>${nf(ev,2)} lei</strong>`+(pret>0?` din ${nf(pret,2)} lei plătiți: pierzi în medie <strong>${nf(pret-ev,2)} lei (${nf((pret-ev)/pret*100)}%)</strong> pe variantă.`:'.');
+}
+function simuleaza(){
+ const ani=lim($('ani').value,1,100,10),v=lim($('simVar').value,1,20,2),pret=Math.max(0,+$('pret').value||0);
+ $('ani').value=ani;$('simVar').value=v;
+ const bil=genereaza(v,true).map(c=>new Set(c)),cnt=[0,0,0,0,0,0,0],r=n=>Math.floor(Math.random()*n);
+ const E=ani*PE_AN;let cast=0;
+ for(let e=0;e<E;e++){const x=pick(r);for(const b of bil){const k=x.filter(n=>b.has(n)).length;cnt[k]++;cast+=PREMII[k]||0}}
+ st.sim={ani,v,pret,cnt,cast,bil:bil.map(b=>[...b].sort((a,c)=>a-c))};drawSim();save();
+}
+function drawSim(){
+ const s=st.sim;if(!s){$('kpi').innerHTML='';$('simBars').innerHTML='';$('simNote').textContent='Apasă „Simulează”.';return}
+ const tot=s.ani*PE_AN*s.v,ch=tot*s.pret,bl=s.cast-ch;
+ $('kpi').innerHTML=`<div>Cheltuit<strong>${nf(ch)} lei</strong></div><div>Câștigat<strong>${nf(s.cast)} lei</strong></div><div>Bilanț<strong class="${bl<0?'neg':''}">${bl<0?'−':'+'}${nf(Math.abs(bl))} lei</strong></div>`;
+ const mx=Math.max(1,...[3,4,5,6].map(k=>Math.max(s.cnt[k],tot*prob(k))));
+ $('simBars').innerHTML=[6,5,4,3].map(k=>`<div class="bar"><span>${k} numere</span><i style="width:${s.cnt[k]/mx*100}%"></i><span>${s.cnt[k]}× (medie ${nf(tot*prob(k),2)})</span></div>`).join('');
+ $('simNote').textContent=`${nf(tot)} variante jucate în ${s.ani} ani. Variantele: ${s.bil.map(b=>b.join('-')).join(', ')}. Pentru un 6 ar fi nevoie în medie de ~${nf(TOTAL/(s.v*PE_AN))} ani.`;
+}
+
+function save(){
+ const d={...st,nVar:$('nVar').value,filtru:$('filtru').checked,pret:$('pret').value,ani:$('ani').value,simVar:$('simVar').value};
+ try{localStorage.setItem('loto649',JSON.stringify(d))}catch(e){}
+ return d;
+}
+function start(d){
+ if(!d||!d.gen){try{d=JSON.parse(localStorage.getItem('loto649')||'null')}catch(e){d=null}}
+ if(d&&Array.isArray(d.gen)){
+  st={gen:d.gen,sel:Array.isArray(d.sel)?d.sel:[],sim:d.sim||null};
+  for(const i of['nVar','pret','ani','simVar'])if(d[i]!=null)$(i).value=d[i];
+  if(typeof d.filtru==='boolean')$('filtru').checked=d.filtru;
+ }
+ if(!st.gen.length)st.gen=genereaza(1,true);
+ if(!st.sel.length&&!d)st.sel=[1,2,3,7,13,21];
+ drawGen();drawBilet();drawSanse();
+ if(!st.sim)simuleaza();else drawSim();
+ window.claude?.hot?.snapshot?.(save);
+}
+
+$('btnGen').onclick=()=>{const n=lim($('nVar').value,1,20,1);$('nVar').value=n;st.gen=genereaza(n,$('filtru').checked);drawGen();save()};
+$('btnCopy').onclick=async()=>{const t=st.gen.map(c=>c.join(' - ')).join('\n');try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Copiat.'}catch(e){$('copyMsg').textContent=t}};
+$('bilet').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n,s=st.sel;
+ if(s.includes(n))st.sel=s.filter(x=>x!==n);else if(s.length<K)st.sel=[...s,n].sort((a,c)=>a-c);drawBilet();save()};
+$('btnClear').onclick=()=>{st.sel=[];drawBilet();save()};
+$('pret').oninput=()=>{drawSanse();if(st.sim){st.sim.pret=Math.max(0,+$('pret').value||0);drawSim()}save()};
+$('btnSim').onclick=simuleaza;
+for(const i of['nVar','ani','simVar','filtru'])$(i).addEventListener('change',save);
+
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
